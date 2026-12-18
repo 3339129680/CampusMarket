@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:id="@+id/header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/profile_dusk">
+
+                <edu.campus.market.CoverImage
+                    android:id="@+id/cover"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/profile_cover_default"
+                    android:foreground="@drawable/profile_fade"
+                    android:contentDescription="个人封面"
+                    android:scaleType="centerCrop" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingBottom="34dp">
+
+                    <FrameLayout
+                        android:id="@+id/profileToolbar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="98dp"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="8dp">
+
+                        <ImageButton
+                            android:id="@+id/back"
+                            style="@style/BackButton"
+                            android:tint="@android:color/white" />
+
+                        <Button
+                            android:id="@+id/editProfile"
+                            style="@style/ProfileAction"
+                            android:text="编辑资料"
+                            android:layout_gravity="end"
+                            android:visibility="gone" />
+
+                        <TextView
+                            android:id="@+id/coverStatus"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="end"
+                            android:accessibilityLiveRegion="polite"
+                            android:background="@drawable/cover_action"
+                            android:layout_margin="6dp"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="7dp"
+                            android:textColor="@android:color/white"
+                            android:textSize="14sp"
+                            android:visibility="gone" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="16dp">
+
+                        <ImageView
+                            android:id="@+id/avatar"
+                            android:layout_width="80dp"
+                            android:layout_height="80dp"
+                            android:background="@drawable/profile_ring"
+                            android:contentDescription="用户头像"
+                            android:padding="2dp"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/avatar" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="13dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <edu.campus.market.AdaptivePair
+                                android:id="@+id/profileNameRow"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical">
+
+                                <TextView
+                                    android:id="@+id/nickname"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="1"
+                                    android:layout_height="wrap_content"
+                                    android:textColor="@android:color/white"
+                                    android:textSize="22sp"
+                                    android:textStyle="bold" />
+
+                                <Button
+                                    android:id="@+id/follow"
+                                    style="@style/ProfileAction"
+                                    android:minWidth="86dp"
+                                    android:background="@drawable/profile_follow"
+                                    android:paddingHorizontal="14dp"
+                                    android:textStyle="bold"
+                                    android:visibility="gone" />
+                            </edu.campus.market.AdaptivePair>
+
+                            <edu.campus.market.AdaptivePair
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical">
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal">
+                                    <TextView android:id="@+id/fansCount" style="@style/ProfileStat" />
+                                    <TextView android:id="@+id/followingCount" style="@style/ProfileStat"
+                                        android:layout_marginStart="8dp" />
+                                </LinearLayout>
+
+                                <TextView
+                                    android:id="@+id/seen"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textColor="#EBEFFF"
+                                    android:textSize="13sp" />
+                            </edu.campus.market.AdaptivePair>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:scrollbars="none">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minHeight="28dp"
+                            android:orientation="horizontal"
+                            android:paddingHorizontal="16dp">
+                            <TextView android:id="@+id/campusTag" style="@style/ProfileTag" android:visibility="gone" />
+                            <TextView android:id="@+id/categoryTag" style="@style/ProfileTag" android:visibility="gone" />
+                            <TextView android:id="@+id/salesTag" style="@style/ProfileTag" android:visibility="gone" />
+                        </LinearLayout>
+                    </HorizontalScrollView>
+
+                    <LinearLayout
+                        android:id="@+id/creditBar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="12dp"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/profile_reputation"
+                        android:minHeight="50dp"
+                        android:paddingHorizontal="14dp"
+                        android:paddingVertical="10dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:visibility="invisible">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/profile_credit" />
+                        <TextView
+                            android:id="@+id/credit"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginHorizontal="8dp"
+                            android:textColor="@android:color/white"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:importantForAccessibility="no"
+                            android:scaleX="-1"
+                            android:src="@drawable/profile_back"
+                            android:tint="#EBEFFF" />
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+
+            <LinearLayout
+                android:id="@+id/tabBar"
+                style="@style/ProfileTabs"
+                android:layout_marginTop="-14dp"
+                android:background="@drawable/profile_sheet" />
+
+            <HorizontalScrollView
+                android:id="@+id/reviewFilter"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/surface"
+                android:scrollbars="none"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/filterChips"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="8dp" />
+            </HorizontalScrollView>
+
+            <LinearLayout
+                android:id="@+id/list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingVertical="6dp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/stickyBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/surface"
+        android:elevation="2dp"
+        android:orientation="vertical"
+        android:visibility="invisible">
+
+        <LinearLayout
+            android:id="@+id/stickyIdentity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="50dp"
+            android:orientation="horizontal"
+            android:paddingEnd="16dp">
+
+            <ImageButton android:id="@+id/stickyBack" style="@style/BackButton" />
+
+            <ImageView
+                android:id="@+id/stickyAvatar"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop" />
+
+            <TextView
+                android:id="@+id/stickyTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="9dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/ink"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/stickyTabs" style="@style/ProfileTabs" />
+    </LinearLayout>
+</FrameLayout>

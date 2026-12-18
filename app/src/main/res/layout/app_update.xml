@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:background="@drawable/card_bg" android:clipToOutline="true" android:scrollbars="vertical">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:gravity="center_horizontal"
+        android:paddingHorizontal="22dp" android:paddingTop="24dp" android:paddingBottom="10dp">
+        <ImageView android:layout_width="60dp" android:layout_height="60dp"
+            android:src="@drawable/login_market_icon" android:importantForAccessibility="no" />
+        <TextView android:id="@+id/updateTitle"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:gravity="center" android:textColor="@color/ink"
+            android:textSize="21sp" android:textStyle="bold" />
+        <TextView android:id="@+id/updateVersion"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="5dp" android:gravity="center" android:textColor="@color/sub"
+            android:textSize="14sp" />
+        <TextView android:id="@+id/updateNotes"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="18dp" android:textSize="16sp" android:lineSpacingExtra="4dp"
+            android:textColor="@color/ink" android:background="@drawable/field" android:padding="14dp" />
+        <TextView android:id="@+id/updateHint"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:textSize="14sp" android:textColor="@color/sub"
+            android:accessibilityLiveRegion="polite" />
+        <ProgressBar android:id="@+id/updateProgress" style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:visibility="gone" />
+        <Button android:id="@+id/updateNow" style="@style/Action"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:background="@drawable/button_dark"
+            android:textColor="@android:color/white" android:textSize="16sp" android:textStyle="bold" />
+        <Button android:id="@+id/updateLater" style="@style/Action"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="@null" android:textColor="@color/accent" android:textSize="16sp" />
+    </LinearLayout>
+</ScrollView>

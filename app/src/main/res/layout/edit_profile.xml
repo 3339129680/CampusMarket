@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bg">
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="56dp">
+        <ImageButton android:id="@+id/back" style="@style/BackButton"
+            android:layout_gravity="start|center_vertical" android:layout_marginStart="4dp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:text="编辑资料"
+            android:textColor="@color/ink" android:textStyle="bold" android:textSize="18sp" />
+        <TextView android:id="@+id/save"
+            android:layout_width="wrap_content" android:layout_height="match_parent"
+            android:layout_gravity="end" android:paddingHorizontal="18dp" android:gravity="center"
+            android:text="保存" android:textColor="@color/accent" android:textSize="16sp"
+            android:textStyle="bold" android:focusable="true" />
+    </FrameLayout>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:clipToPadding="false"
+        android:paddingHorizontal="16dp" android:paddingTop="8dp" android:paddingBottom="24dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:id="@+id/photoCard" android:background="@drawable/card_bg"
+                android:gravity="center_horizontal" android:orientation="vertical">
+                <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <edu.campus.market.CoverImage android:id="@+id/cover"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginBottom="60dp"
+                        android:background="@drawable/profile_cover_default"
+                        android:scaleType="centerCrop" android:contentDescription="更换主页背景"
+                        android:focusable="true" />
+                    <TextView android:id="@+id/changeCover"
+                        android:layout_width="wrap_content" android:layout_height="34dp"
+                        android:layout_gravity="end" android:layout_margin="12dp"
+                        android:drawableStart="@drawable/ic_photo" android:drawableTint="#FFFFFF"
+                        android:drawablePadding="6dp" android:paddingHorizontal="12dp"
+                        android:gravity="center" android:background="@drawable/cover_action"
+                        android:importantForAccessibility="no"
+                        android:textColor="#FFFFFF" android:textSize="13sp" android:text="更换背景" />
+                    <FrameLayout android:id="@+id/pick"
+                        android:layout_width="120dp" android:layout_height="120dp"
+                        android:layout_gravity="center_horizontal|bottom" android:focusable="true"
+                        android:contentDescription="更换头像">
+                        <ImageView android:id="@+id/avatar"
+                            android:layout_width="match_parent" android:layout_height="match_parent"
+                            android:background="@drawable/profile_avatar_frame" android:padding="4dp"
+                            android:importantForAccessibility="no" android:scaleType="centerCrop" />
+                        <ImageView android:layout_width="36dp" android:layout_height="36dp"
+                            android:layout_gravity="end|bottom" android:layout_margin="3dp"
+                            android:background="@drawable/profile_camera_badge" android:padding="8dp"
+                            android:importantForAccessibility="no" android:src="@drawable/profile_camera" />
+                    </FrameLayout>
+                </FrameLayout>
+                <TextView android:id="@+id/avatarAction"
+                    android:layout_width="wrap_content" android:layout_height="48dp"
+                    android:paddingHorizontal="18dp" android:paddingBottom="6dp"
+                    android:importantForAccessibility="no" android:gravity="center"
+                    android:text="更换头像" android:textSize="15sp" android:textColor="@color/accent" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="20dp" android:orientation="vertical"
+                android:background="@drawable/card_bg" android:paddingHorizontal="18dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center_vertical" android:minHeight="64dp">
+                    <TextView android:layout_width="72dp" android:layout_height="wrap_content"
+                        android:text="昵称" android:labelFor="@id/nickname"
+                        android:textSize="16sp" android:textColor="@color/ink" />
+                    <EditText android:id="@+id/nickname"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:minHeight="54dp" android:background="@null"
+                        android:paddingVertical="10dp" android:textSize="16sp" android:textColor="@color/ink"
+                        android:textColorHint="@color/sub" android:hint="请输入昵称"
+                        android:imeOptions="actionDone" android:inputType="textPersonName"
+                        android:maxLength="16" android:singleLine="true" />
+                    <TextView android:id="@+id/nameCount" style="@style/Sub"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:paddingStart="8dp" />
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:background="@color/line" />
+                <LinearLayout android:id="@+id/copyAccount"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:minHeight="64dp" android:gravity="center_vertical" android:focusable="true">
+                    <TextView android:layout_width="72dp" android:layout_height="wrap_content"
+                        android:text="账号" android:textSize="16sp" android:textColor="@color/ink" />
+                    <TextView android:id="@+id/accountName"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:paddingVertical="10dp"
+                        android:textColor="@color/sub" android:textSize="16sp" />
+                    <ImageView android:layout_width="22dp" android:layout_height="22dp"
+                        android:layout_marginStart="8dp" android:src="@drawable/profile_copy"
+                        android:contentDescription="复制账号" />
+                </LinearLayout>
+            </LinearLayout>
+            <TextView android:id="@+id/tip" style="@style/Sub"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp" android:layout_marginTop="10dp"
+                android:accessibilityLiveRegion="polite" android:text="昵称需为 2–16 个字符，不能与他人重复。" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

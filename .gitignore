@@ -1,0 +1,21 @@
+**/build/
+.gradle/
+.kotlin/
+.idea/
+local.properties
+*.db*
+*.iml
+.qa/
+
+# 本地图片处理临时目录（Edge 无头转换、原始素材）
+_seedimg/
+
+*.pem
+*.key
+*.jks
+*.keystore
+*.apk
+.env*
+*.log
+*.sqlite*
+*.p12

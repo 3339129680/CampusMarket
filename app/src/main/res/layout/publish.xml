@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/publishRoot" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:layout_gravity="center_horizontal" android:background="@color/bg" android:orientation="vertical">
+
+    <edu.campus.market.AdaptivePair android:id="@+id/publishToolbar"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:minHeight="64dp"
+        android:paddingStart="8dp" android:paddingEnd="16dp" android:paddingVertical="6dp">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+            <ImageButton android:id="@+id/back" style="@style/BackButton"
+                android:src="@drawable/ic_close" android:contentDescription="关闭发布" />
+            <TextView android:id="@+id/heading" style="@style/Title" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="发布闲置" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:layout_gravity="end|center_vertical">
+            <TextView android:id="@+id/save" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:gravity="center" android:minHeight="48dp" android:paddingHorizontal="12dp"
+                android:text="存草稿" android:textSize="15sp" android:textColor="@color/accent" />
+            <TextView android:id="@+id/post" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:minHeight="44dp" android:paddingHorizontal="21dp" android:paddingVertical="6dp"
+                android:background="@drawable/button_dark" android:gravity="center"
+                android:text="发布" android:textSize="16sp" android:textColor="@color/button_text" android:textStyle="bold" />
+        </LinearLayout>
+    </edu.campus.market.AdaptivePair>
+
+    <TextView android:id="@+id/publishStatus" style="@style/Sub"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingHorizontal="24dp" android:paddingVertical="7dp"
+        android:accessibilityLiveRegion="polite" android:visibility="gone" />
+
+    <ScrollView android:id="@+id/publishScroll" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:scrollbars="none">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingBottom="24dp">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="@drawable/card_bg" android:orientation="vertical" android:padding="16dp">
+
+                <LinearLayout android:id="@+id/photoPanel" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:background="@drawable/publish_photo"
+                    android:minHeight="112dp" android:gravity="center_vertical" android:paddingEnd="10dp">
+                    <LinearLayout android:id="@+id/album" android:layout_width="0dp" android:layout_weight="1"
+                        android:layout_height="wrap_content" android:gravity="center_vertical"
+                        android:paddingHorizontal="10dp" android:paddingVertical="10dp" android:minHeight="112dp"
+                        android:contentDescription="从相册添加图片，最多六张，第一张作为封面">
+                        <ImageView android:id="@+id/postcards" android:layout_width="82dp" android:layout_height="82dp"
+                            android:layout_marginEnd="10dp" android:src="@drawable/publish_postcards"
+                            android:importantForAccessibility="no" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="vertical" android:importantForAccessibility="noHideDescendants">
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:text="从相册添加" android:textSize="17sp" android:textStyle="bold"
+                                android:textColor="@color/accent" />
+                            <TextView style="@style/Sub" android:layout_width="match_parent" android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp" android:text="首张作封面，最多 6 张" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <ImageButton android:id="@+id/camera" android:layout_width="48dp" android:layout_height="48dp"
+                        android:src="@drawable/profile_camera" android:contentDescription="拍照添加"
+                        android:background="@drawable/publish_circle" android:tint="@color/accent" />
+                </LinearLayout>
+
+                <HorizontalScrollView android:id="@+id/photoStrip" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:visibility="gone" android:scrollbars="none">
+                    <LinearLayout android:id="@+id/photos" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:orientation="horizontal" />
+                </HorizontalScrollView>
+                <TextView android:id="@+id/photoHint" style="@style/Sub"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:visibility="gone" android:paddingTop="8dp" />
+
+                <TextView style="@style/PublishSectionTitle" android:layout_marginTop="20dp"
+                    android:labelFor="@id/listingText" android:text="商品描述" />
+                <EditText android:id="@+id/listingText" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:background="@null" android:padding="0dp"
+                    android:minHeight="126dp" android:layout_marginTop="10dp" android:gravity="top|start"
+                    android:hint="写下商品名称、成色和使用情况…"
+                    android:inputType="textMultiLine" android:lineSpacingExtra="4dp" android:textSize="16sp"
+                    android:textColor="@color/ink" android:textColorHint="@color/sub" android:maxLength="861" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp" android:gravity="center_vertical">
+                    <TextView style="@style/Sub" android:layout_width="0dp" android:layout_weight="1"
+                        android:layout_height="wrap_content" android:text="首行作为标题，换行补充详情" />
+                    <TextView android:id="@+id/textCount" style="@style/Sub" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:layout_marginStart="8dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/categoryCard" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/card_bg" android:visibility="gone"
+                android:layout_marginTop="14dp" android:paddingHorizontal="16dp" android:paddingTop="6dp" android:paddingBottom="16dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center_vertical" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                        android:text="商品分类" android:textColor="@color/ink" android:textSize="17sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/allCategories" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:minHeight="44dp" android:gravity="center_vertical"
+                        android:text="全部分类" android:textSize="15sp" android:textColor="@color/accent"
+                        android:drawableEnd="@drawable/ic_forward" android:drawablePadding="4dp"
+                        android:drawableTint="@color/accent" />
+                </LinearLayout>
+                <TextView android:id="@+id/catalogStatus" style="@style/Sub" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:visibility="gone" />
+                <LinearLayout android:id="@+id/categoryFields" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:orientation="vertical" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/card_bg"
+                android:layout_marginTop="14dp" android:paddingHorizontal="16dp" android:paddingVertical="4dp">
+
+                <LinearLayout android:id="@+id/priceRow" style="@style/PublishRow">
+                    <TextView style="@style/PublishLabel" android:labelFor="@id/price"
+                        android:drawableStart="@drawable/publish_price" android:text="售价" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:textColor="@color/ink" android:text="¥" android:textSize="17sp"
+                        android:importantForAccessibility="no" android:textStyle="bold" />
+                    <EditText android:id="@+id/price" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:minHeight="48dp" android:minWidth="48dp"
+                        android:background="@null" android:paddingHorizontal="3dp" android:paddingVertical="4dp"
+                        android:gravity="end|center_vertical" android:hint="0.00" android:textSize="21sp"
+                        android:textColor="@color/ink" android:textColorHint="@color/sub" android:textStyle="bold"
+                        android:inputType="numberDecimal" android:imeOptions="actionDone"
+                        android:maxLength="10" android:singleLine="true" />
+                </LinearLayout>
+                <View style="@style/PublishDivider" />
+                <edu.campus.market.AdaptivePair android:id="@+id/shipping" style="@style/PublishRow">
+                    <TextView style="@style/PublishLabel" android:text="交付方式"
+                        android:drawableStart="@drawable/publish_box" />
+                    <TextView android:id="@+id/shippingValue" style="@style/PublishValue" />
+                </edu.campus.market.AdaptivePair>
+                <View style="@style/PublishDivider" />
+                <edu.campus.market.AdaptivePair android:id="@+id/areaChoice" style="@style/PublishRow">
+                    <TextView style="@style/PublishLabel" android:text="所在校区"
+                        android:drawableStart="@drawable/ic_location" />
+                    <TextView android:id="@+id/areaChoiceValue" style="@style/PublishValue" />
+                </edu.campus.market.AdaptivePair>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

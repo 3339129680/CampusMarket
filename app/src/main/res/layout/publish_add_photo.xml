@@ -1,0 +1,9 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="108dp" android:layout_height="wrap_content" android:minHeight="108dp"
+    android:background="@drawable/publish_photo" android:paddingVertical="8dp"
+    android:contentDescription="添加更多图片">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="center" android:gravity="center" android:importantForAccessibility="no"
+        android:text="添加更多" android:textSize="14sp" android:textColor="@color/accent"
+        android:drawableTop="@drawable/ic_photo" android:drawableTint="@color/accent" android:drawablePadding="7dp" />
+</FrameLayout>

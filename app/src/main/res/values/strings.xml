@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">校园集市</string>
+    <string name="share_listing">【校园闲置】%1$s ¥%2$s，来自%3$s</string>
+</resources>

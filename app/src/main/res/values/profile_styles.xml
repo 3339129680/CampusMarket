@@ -1,0 +1,45 @@
+<resources>
+    <style name="ProfileStat">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minWidth">50dp</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textColor">#EBEFFF</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="ProfileAction">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:paddingHorizontal">17dp</item>
+        <item name="android:paddingVertical">11dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:background">@drawable/profile_overlay_action</item>
+    </style>
+
+    <style name="ProfileTag">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginEnd">7dp</item>
+        <item name="android:paddingHorizontal">11dp</item>
+        <item name="android:paddingVertical">4dp</item>
+        <item name="android:background">@drawable/profile_tag</item>
+        <item name="android:textColor">#EBEFFF</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="ProfileTabs">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@color/surface</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingHorizontal">8dp</item>
+        <item name="android:baselineAligned">false</item>
+    </style>
+</resources>

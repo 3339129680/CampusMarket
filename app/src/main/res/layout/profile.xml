@@ -1,0 +1,132 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingVertical="10dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:paddingHorizontal="16dp">
+            <TextView style="@style/LargeTitle" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:text="我的" />
+            <TextView android:id="@+id/edit" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:minHeight="48dp" android:gravity="center"
+                android:text="编辑资料" android:textSize="16sp" android:textColor="@color/accent" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/identity" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="10dp" android:padding="16dp" android:background="@drawable/card_bg"
+            android:gravity="center_vertical">
+            <ImageView android:id="@+id/avatar" android:layout_width="68dp" android:layout_height="68dp"
+                android:scaleType="centerCrop" android:importantForAccessibility="no" />
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:layout_marginHorizontal="14dp" android:orientation="vertical">
+                <TextView android:id="@+id/name" style="@style/Title" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:maxLines="2" android:ellipsize="end" />
+                <TextView android:id="@+id/meta" style="@style/Sub" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="3dp" />
+                <TextView android:id="@+id/credit" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_marginTop="5dp"
+                    android:textSize="13sp" android:textColor="@color/success" />
+            </LinearLayout>
+            <ImageView android:layout_width="16dp" android:layout_height="16dp"
+                android:src="@drawable/ic_forward" android:tint="@color/sub" android:importantForAccessibility="no" />
+        </LinearLayout>
+
+        <TextView style="@style/Title" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginHorizontal="18dp" android:layout_marginTop="20dp" android:text="我的交易" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp" android:layout_marginTop="10dp"
+            android:background="@drawable/card_bg" android:clipToOutline="true" android:orientation="vertical">
+
+                <LinearLayout android:id="@+id/mine"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:minHeight="54dp" android:gravity="center_vertical"
+                    android:paddingHorizontal="16dp" android:background="?android:attr/selectableItemBackground">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:gravity="center_vertical"
+                        android:drawableStart="@drawable/ic_my_listings" android:drawableTint="@color/accent"
+                        android:drawablePadding="14dp" android:text="我发布的"
+                        android:textSize="16sp" android:textColor="@color/ink" />
+                    <TextView android:id="@+id/posts"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:drawableEnd="@drawable/ic_forward" android:drawablePadding="8dp"
+                        android:gravity="center_vertical" android:drawableTint="@color/sub"
+                        android:text="—" android:textColor="@color/sub" android:textSize="15sp" />
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:layout_marginStart="54dp" android:background="@color/line" />
+
+                <LinearLayout android:id="@+id/sell"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:minHeight="54dp" android:gravity="center_vertical"
+                    android:paddingHorizontal="16dp" android:background="?android:attr/selectableItemBackground">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:gravity="center_vertical"
+                        android:drawableStart="@drawable/ic_my_sales" android:drawableTint="@color/accent"
+                        android:drawablePadding="14dp" android:text="我卖出的"
+                        android:textSize="16sp" android:textColor="@color/ink" />
+                    <TextView android:id="@+id/sold"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:drawableEnd="@drawable/ic_forward" android:drawablePadding="8dp"
+                        android:gravity="center_vertical" android:drawableTint="@color/sub"
+                        android:text="—" android:textColor="@color/sub" android:textSize="15sp" />
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:layout_marginStart="54dp" android:background="@color/line" />
+
+                <LinearLayout android:id="@+id/buy"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:minHeight="54dp" android:gravity="center_vertical"
+                    android:paddingHorizontal="16dp" android:background="?android:attr/selectableItemBackground">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:gravity="center_vertical"
+                        android:drawableStart="@drawable/ic_my_orders" android:drawableTint="@color/accent"
+                        android:drawablePadding="14dp" android:text="我买到的"
+                        android:textSize="16sp" android:textColor="@color/ink" />
+                    <TextView android:id="@+id/bought"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:drawableEnd="@drawable/ic_forward" android:drawablePadding="8dp"
+                        android:gravity="center_vertical" android:drawableTint="@color/sub"
+                        android:text="—" android:textColor="@color/sub" android:textSize="15sp" />
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:layout_marginStart="54dp" android:background="@color/line" />
+
+                <LinearLayout android:id="@+id/statFav"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:minHeight="54dp" android:gravity="center_vertical"
+                    android:paddingHorizontal="16dp" android:background="?android:attr/selectableItemBackground">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:gravity="center_vertical"
+                        android:drawableStart="@drawable/ic_heart" android:drawableTint="@color/accent"
+                        android:drawablePadding="14dp" android:text="我的收藏"
+                        android:textSize="16sp" android:textColor="@color/ink" />
+                    <TextView android:id="@+id/favCount"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:drawableEnd="@drawable/ic_forward" android:drawablePadding="8dp"
+                        android:gravity="center_vertical" android:drawableTint="@color/sub"
+                        android:text="—" android:textColor="@color/sub" android:textSize="15sp" />
+                </LinearLayout>
+        </LinearLayout>
+
+        <TextView style="@style/Title" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginHorizontal="18dp" android:layout_marginTop="20dp" android:text="猜你喜欢" />
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/recommend"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:nestedScrollingEnabled="false" android:paddingHorizontal="10dp" />
+        <TextView android:id="@+id/checkUpdate"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp" android:layout_marginTop="12dp"
+            android:background="@drawable/card_bg" android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp" android:minHeight="52dp" android:gravity="center_vertical"
+            android:drawableEnd="@drawable/ic_forward" android:drawableTint="@color/sub"
+            android:textSize="16sp" android:textColor="@color/ink" />
+        <Button android:id="@+id/logout" style="@style/Action" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_margin="16dp" android:text="退出登录"
+            android:textColor="@color/price" android:background="@drawable/card_bg" />
+    </LinearLayout>
+</ScrollView>

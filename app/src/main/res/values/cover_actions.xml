@@ -1,0 +1,6 @@
+<resources>
+    <item type="id" name="panUp" />
+    <item type="id" name="panDown" />
+    <item type="id" name="panLeft" />
+    <item type="id" name="panRight" />
+</resources>

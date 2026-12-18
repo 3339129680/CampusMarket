@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>校园集市 · 管理中心</title>
+  <link rel="icon" href="/admin/market.svg">
+  <link rel="stylesheet" href="/admin/site.css">
+  <script defer src="/admin/site.js"></script>
+</head>
+<body>
+<p id="loading" role="status">正在连接校园集市…</p>
+<section id="auth" hidden>
+  <div class="welcome">
+    <div class="scene">
+      <div class="brand"><img src="/admin/market.svg" alt="">校园集市</div>
+      <img class="campus" src="/admin/campus.svg" alt="">
+    </div>
+    <form id="auth-form">
+      <h1 id="auth-title">管理员登录</h1>
+      <p id="auth-hint"></p>
+      <label for="auth-name">管理员账号</label>
+      <div class="field">
+        <i data-icon="person"></i>
+        <input id="auth-name" placeholder="请输入账号" maxlength="32" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      </div>
+      <label for="auth-pass">密码</label>
+      <div class="field">
+        <i data-icon="lock"></i>
+        <input id="auth-pass" placeholder="请输入密码" type="password" maxlength="128" autocomplete="current-password" required>
+        <button type="button" id="auth-show" aria-label="显示密码" aria-pressed="false" data-icon="eye"></button>
+      </div>
+      <p id="auth-error" class="error" role="alert"></p>
+      <button class="primary" id="auth-submit" type="submit">登录</button>
+    </form>
+  </div>
+</section>
+
+<div id="console" hidden>
+  <aside>
+    <div class="brand"><img src="/admin/market.svg" alt=""><div>校园集市<small>管理中心</small></div></div>
+    <nav id="nav" aria-label="管理页面"></nav>
+    <footer>
+      <div class="identity"><i data-icon="person"></i><div><strong id="who"></strong><small id="role"></small></div></div>
+      <button id="password" data-icon="lock">修改密码</button>
+      <button id="exit" data-icon="exit">退出登录</button>
+    </footer>
+  </aside>
+  <main>
+    <header>
+      <h1 id="title" tabindex="-1">商品管理</h1>
+      <time id="updated"></time>
+      <button id="seed" hidden>导入演示数据</button>
+      <button id="reload" data-icon="refresh" aria-label="刷新"><span>刷新</span></button>
+    </header>
+    <p id="status" role="status"></p>
+    <section id="stats" aria-label="集市概况"></section>
+    <section class="panel" aria-label="管理列表">
+      <div class="tools">
+        <div class="field">
+          <i data-icon="search"></i>
+          <input id="search" type="search" aria-label="搜索当前列表" autocomplete="off">
+        </div>
+        <select id="state" aria-label="筛选列表"></select>
+        <button id="add" class="primary" hidden></button>
+      </div>
+      <div class="table-wrap">
+        <table aria-labelledby="title">
+          <thead><tr id="head-row"></tr></thead>
+          <tbody id="body-rows"></tbody>
+        </table>
+        <div id="empty" hidden><i data-icon="search"></i><strong id="empty-title"></strong><button id="clear">清除筛选</button></div>
+      </div>
+      <div class="pager">
+        <span id="total" aria-live="polite"></span>
+        <button id="prev" aria-label="上一页" data-icon="left"></button>
+        <span id="page"></span>
+        <button id="next" aria-label="下一页" data-icon="right"></button>
+      </div>
+    </section>
+    <p id="subtitle"></p>
+  </main>
+  <nav id="tabs" aria-label="移动导航"></nav>
+</div>
+<dialog id="more" aria-label="更多管理功能">
+  <form method="dialog"><h2>更多</h2><button data-icon="close" aria-label="关闭"></button></form>
+  <nav id="extra"></nav>
+  <div id="account"></div>
+</dialog>
+<dialog id="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-hint">
+  <form id="dialog-form" method="dialog">
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-hint"></p>
+    <div id="dialog-fields"></div>
+    <p id="dialog-error" class="error" role="alert"></p>
+    <div class="actions">
+      <button type="button" id="dialog-cancel">取消</button>
+      <button type="submit" id="dialog-ok" class="primary">确定</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

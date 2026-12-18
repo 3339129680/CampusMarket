@@ -1,0 +1,18 @@
+<resources>
+    <color name="profile_dusk">#242B44</color>
+    <color name="ink">#F5F5F7</color>
+    <color name="sub">#B6B9C3</color>
+    <color name="line">#414149</color>
+    <color name="bg">#101012</color>
+    <color name="surface">#1C1C1E</color>
+    <color name="price">#FF8976</color>
+    <color name="accent">#79BAFF</color>
+    <color name="chip">#303036</color>
+    <color name="chip_text">#E1E3EC</color>
+    <color name="primary_fill">#0064D5</color>
+    <color name="pressed">#004DA8</color>
+    <color name="soft">#173659</color>
+    <color name="success">#71DE9F</color>
+    <color name="disabled">#545660</color>
+    <bool name="light_bars">false</bool>
+</resources>

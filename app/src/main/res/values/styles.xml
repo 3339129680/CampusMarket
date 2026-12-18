@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="MarketBase" parent="android:style/Theme.Material.Light.NoActionBar" />
+    <style name="MarketTheme" parent="MarketBase">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:windowLightNavigationBar">@bool/light_bars</item>
+        <item name="android:windowLightStatusBar">@bool/light_bars</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:windowAnimationStyle">@style/MarketPageAnimation</item>
+    </style>
+
+    <style name="MarketPageAnimation" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/page_still</item>
+        <item name="android:activityOpenExitAnimation">@anim/page_still</item>
+        <item name="android:activityCloseEnterAnimation">@anim/page_still</item>
+        <item name="android:activityCloseExitAnimation">@anim/page_still</item>
+        <item name="android:taskOpenEnterAnimation">@anim/page_still</item>
+        <item name="android:taskOpenExitAnimation">@anim/page_still</item>
+        <item name="android:taskCloseEnterAnimation">@anim/page_still</item>
+        <item name="android:taskCloseExitAnimation">@anim/page_still</item>
+        <item name="android:taskToFrontEnterAnimation">@anim/page_still</item>
+        <item name="android:taskToFrontExitAnimation">@anim/page_still</item>
+    </style>
+
+    <style name="BackButton" parent="@android:style/Widget.ImageButton">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:src">@drawable/profile_back</item>
+        <item name="android:scaleType">center</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:contentDescription">返回</item>
+        <item name="android:background">@null</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="Title">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="Sub">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/sub</item>
+    </style>
+
+    <style name="Input">
+        <item name="android:background">@drawable/field</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textColorHint">@color/sub</item>
+    </style>
+
+    <style name="PrimaryButton" parent="@android:style/Widget.Material.Button">
+        <item name="android:background">@drawable/button_dark</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+
+    <style name="Action" parent="@android:style/Widget.Material.Button">
+        <item name="android:background">@drawable/button_ghost</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+    </style>
+    <style name="LargeTitle" parent="Title">
+        <item name="android:textSize">30sp</item>
+        <item name="android:letterSpacing">-0.025</item>
+    </style>
+</resources>
